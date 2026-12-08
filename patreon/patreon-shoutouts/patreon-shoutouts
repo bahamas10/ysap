@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# print the patreon support auto-scrolling thing
+# print the Patreon and YouTube supporter credits
 #
 # Author: Dave Eddy <dave@daveeddy.com>
 # Date: May 03, 2026
@@ -9,9 +9,9 @@
 # generated via https://patorjk.com/software/taag
 # font: Future
 IFS= read -d '' -r INTRO <<-EOF
-┏━┓┏━┓╺┳╸┏━┓┏━╸┏━┓┏┓╻   ┏━┓╻ ╻┏━┓┏━┓┏━┓┏━┓╺┳╸┏━╸┏━┓┏━┓
-┣━┛┣━┫ ┃ ┣┳┛┣╸ ┃ ┃┃┗┫   ┗━┓┃ ┃┣━┛┣━┛┃ ┃┣┳┛ ┃ ┣╸ ┣┳┛┗━┓
-╹  ╹ ╹ ╹ ╹┗╸┗━╸┗━┛╹ ╹   ┗━┛┗━┛╹  ╹  ┗━┛╹┗╸ ╹ ┗━╸╹┗╸┗━┛
+┏━┓╻ ╻┏━┓┏━┓┏━┓┏━┓╺┳╸┏━╸┏━┓┏━┓
+┗━┓┃ ┃┣━┛┣━┛┃ ┃┣┳┛ ┃ ┣╸ ┣┳┛┗━┓
+┗━┛┗━┛╹  ╹  ┗━┛╹┗╸ ╹ ┗━╸╹┗╸┗━┛
 EOF
 
 IFS= read -d '' -r THANKS <<-EOF
@@ -31,8 +31,19 @@ init-term() {
 	printf '\e[4 q'
 }
 
-csv=${1?'CSV file must be arg1'}
-usecs=${2:-18000}
+if (( $# < 2 || $# > 3 )); then
+	prog=${0##*/}
+	echo "Usage: $prog <patreon.csv> <youtube.csv> [SLEEP_USECS]" >&2
+	exit 2
+fi
+
+patreon_csv=$1
+youtube_csv=$2
+usecs=${3:-18000}
+
+credits=$(cargo run -q --release \
+    --manifest-path ./member-shoutouts/Cargo.toml \
+    -- --patreon "$patreon_csv" --youtube "$youtube_csv") || exit 1
 
 # get youtube subcount (best effort)
 subcount=$(curl -sSL https://ysap.sh/subcount.txt)
@@ -45,16 +56,14 @@ init-term
 while true; do
 	clear
 
-	# show "patreon supporters"
+	# show "supporters"
 	printf '\e[1m\n'
 	echo "$INTRO"
 	printf '\e[0m'
 
 	# show the credits
 	{
-		cargo run -q \
-		    --manifest-path ./member-shoutouts/Cargo.toml \
-		    -- < "$csv"
+		printf '%s\n' "$credits"
 
 		ofmt='\e[2m%s:\e[0m \e[36m%s\e[0m\n'
 		echo

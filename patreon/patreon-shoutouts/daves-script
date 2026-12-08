@@ -2,7 +2,7 @@
 #
 # THIS WON'T WORK IF YOU ARE NOT DAVE LOL
 #
-# super duper opionated script for shouting out patreon members
+# super duper opinionated script for shouting out Patreon and YouTube members
 #
 # like, really. this was written by dave and for dave.
 #
@@ -10,27 +10,30 @@
 # Date: June 24, 2025
 # License: MIT
 
-csvfile=$1
+cd ~/dev/ysap/patreon/patreon-shoutouts || exit
 
-if [[ -z $csvfile ]]; then
-	# we try to find the CSV file ourselves by looking for the *newest* file
-	# in our downloads directory named 'Member*.csv'
-	shopt -s nullglob
-	files=(~/Downloads/*.csv)
+patreon_csv=$1
+youtube_csv=$2
 
+GLOBSORT='-mtime'
+shopt -s nullglob extglob
+
+if [[ -z $patreon_csv ]]; then
+	files=(~/Downloads/+([0-9])-members-14322176-YouSuckatProgramming.csv)
 	if ((${#files[@]} == 0)); then
-		echo 'no suitable CSV files found' >&2
+		echo 'no suitable patreon CSV files found' >&2
 		exit 1
 	fi
-
-	newest=${files[0]}
-	for file in "${files[@]:1}"; do
-		[[ $file -nt "$newest" ]] && newest=$file
-	done
-
-	csvfile=$newest
+	patreon_csv=${files[0]}
 fi
 
-set -e
-cd ~/dev/ysap/patreon/patreon-shoutouts
-./patreon-shoutouts "$csvfile"
+if [[ -z $youtube_csv ]]; then
+	files=(~/Downloads/Your\ members\ *\ You\ Suck\ at\ Programming.csv)
+	if ((${#files[@]} == 0)); then
+		echo 'no suitable youtube CSV files found' >&2
+		exit 1
+	fi
+	youtube_csv=${files[0]}
+fi
+
+exec ./patreon-shoutouts "$patreon_csv" "$youtube_csv" "${@:3}"

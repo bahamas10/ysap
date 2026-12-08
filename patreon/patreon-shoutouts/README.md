@@ -1,20 +1,19 @@
-do everything
+Shoutouts Scripts
+==================
 
-```
-# compile "writer"
+Requires a youtube and patreon CSV.
+
+``` bash
 make
+./patreon-shoutouts member-shoutouts/patreon.csv member-shoutouts/youtube.csv
 
-# run the program with the default "sleep" argument
-./patreon-shoutouts example.csv
-
-# run the program with a custom "sleep" arg (time in usecs)
-./patreon-shoutouts example.csv 16000
+# optional delay in microseconds
+./patreon-shoutouts member-shoutouts/patreon.csv member-shoutouts/youtube.csv 16000
 ```
 
-just print the output
+Print the credits once
 
-```
+``` bash
 cd member-shoutouts
-cargo run -q -- < ../example.csv
+cargo run -q -- --patreon patreon.csv --youtube youtube.csv
 ```
-
