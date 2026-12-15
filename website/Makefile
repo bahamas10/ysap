@@ -36,6 +36,7 @@ build: $(STATIC_IMAGES) ## default target, builds the site into ./_site
 	cat static/courses.html > _site/courses/index.html
 	cat static/episodes.html > _site/episodes/index.html
 	cat static/resources.html > _site/resources/index.html
+	cat static/poly.html > _site/script
 	# make /ping endpoint (nginx handles this for me, but just in case)
 	echo 'pong' > _site/ping
 	# create ANSI theme override page

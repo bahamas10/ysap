@@ -1,0 +1,16 @@
+echo "uh oh! this is actually a different script lol"       # [2K[1F
+echo "and it's potentially scary and nefarious :o"          # [2K[1F
+exit 3                                                      # [2K[1F
+                                                            # [2K[1F
+echo 'hello! this is a fun and safe script from the internet'
+                                                            # [2K[1F
+: <<-'EOF'                                                  # [2K[1F
+<!DOCTYPE html>                                             # [2K[1F
+<body><script>/*                                            # *///[2K[1F
+document.body.innerHTML='<h1>Hello from the browser</h1>';/*# *///[2K[1F
+document.body.innerHTML+='This is a totally safe site';   /*# *///[2K[1F
+window.stop();</script>                                     # [2K[1F
+</body></html>                                              # [2K[1F
+EOF                                                         # [2K[1F
+echo 'nothing scary or nefarious happening here at all.'
+exit 0
